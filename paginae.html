@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clover Mar</title>
+
+<style>
+:root {
+  --azul: #071a2f;
+  --azul2: #0c2c4d;
+  --dorado: #d4af37;
+  --blanco: #f2f2f2;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--azul), var(--azul2));
+  color: var(--blanco);
+  overflow-x: hidden;
+}
+
+/* ===== FONDO OLAS ===== */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04), transparent 60%);
+  animation: olas 12s infinite linear;
+  z-index: -1;
+}
+
+@keyframes olas {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  color: var(--dorado);
+  letter-spacing: 3px;
+  animation: brillo 3s infinite alternate;
+}
+
+@keyframes brillo {
+  from { text-shadow: 0 0 10px var(--dorado); }
+  to { text-shadow: 0 0 30px var(--dorado); }
+}
+
+.hero p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  max-width: 600px;
+  animation: subir 1.5s ease;
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BOTÓN ===== */
+button {
+  margin-top: 35px;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  background: var(--dorado);
+  color: var(--azul);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+button:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px var(--dorado);
+}
+
+button:active {
+  transform: scale(1.2);
+}
+
+/* ===== SECCIONES ===== */
+section {
+  padding: 90px 20px;
+  text-align: center;
+  display: none;
+  animation: aparecer 1s ease forwards;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section h2 {
+  color: var(--dorado);
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+}
+
+/* ===== TARJETAS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,175,55,0.3);
+  padding: 25px;
+  border-radius: 15px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 25px rgba(212,175,55,0.4);
+}
+
+/* ===== LISTA ===== */
+ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+li {
+  margin: 10px 0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 20px;
+  background: #051423;
+  color: var(--dorado);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ===== ICONOS ===== */
+.icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+  animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>CLOVER MAR</h1>
+  <p>Especialistas en pesca sostenible, navegación avanzada y respeto absoluto por el océano.</p>
+  <button onclick="mostrar()">Explorar el océano</button>
+</div>
+
+<section id="empresa">
+  <h2>Nuestra Identidad</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">⚓</div>
+      <p>Empresa marítima con más de 15 años de experiencia en pesca responsable y navegación oceánica.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌊</div>
+      <p>Operamos en el Atlántico y Mediterráneo aplicando métodos tradicionales combinados con tecnología moderna.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🐟</div>
+      <p>Especializados en túnidos de alta calidad con procesos de captura certificados.</p>
+    </div>
+  </div>
+</section>
+
+<section id="valores">
+  <h2>Nuestros Valores</h2>
+  <div class="cards">
+    <div class="card">🌱 Sostenibilidad marina</div>
+    <div class="card">🧭 Seguridad y navegación responsable</div>
+    <div class="card">⚙️ Innovación tecnológica a bordo</div>
+    <div class="card">🤝 Compromiso humano y profesional</div>
+  </div>
+</section>
+
+<section id="empleo">
+  <h2>Únete a Nuestra Tripulación</h2>
+  <p>Buscamos profesionales apasionados por el mar y la pesca.</p>
+  <ul>
+    <li>Capitanes y patrones</li>
+    <li>Oficiales de puente</li>
+    <li>Mecánicos navales</li>
+    <li>Contramaestres</li>
+    <li>Cocineros marítimos</li>
+  </ul>
+  <p>📧 contacto@clovermar.com</p>
+</section>
+
+<footer>
+  © Clover Mar · Navegando hacia un futuro sostenible
+</footer>
+
+<script>
+function mostrar() {
+  document.querySelectorAll("section").forEach(sec => {
+    sec.style.display = "block";
+  });
+
+  document.getElementById("empresa")
+    .scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
